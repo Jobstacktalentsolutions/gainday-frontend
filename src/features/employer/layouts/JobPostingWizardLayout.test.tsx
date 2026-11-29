@@ -35,7 +35,7 @@ describe("saved wizard navigation", () => {
     it("loads the saved job identified by the URL instead of local draft fields", () => {
         useJobDraftStore.getState().setDraft({ title: "Old local draft" });
         getJob.mockImplementation((id: string | null) => ({ data: id ? {
-            title: "Saved role", role: "Sales", skillLevel: "Junior", skillCategory: null,
+            title: "Saved role", role: "Sales", skillLevel: "Junior level", skillCategory: null,
             location: "London", employmentType: "Full-time", applicationDeadline: null,
             isRemoteFriendly: false, salaryRange: null, companyDescription: null,
             requiredSkills: [], description: "Saved description", businessProblem: null, simulation: null,
