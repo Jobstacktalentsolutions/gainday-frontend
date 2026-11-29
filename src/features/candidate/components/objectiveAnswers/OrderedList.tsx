@@ -50,7 +50,7 @@ function OrderedRow({ item, itemIndex, position, total, readOnly, compact, move 
                 style={{ transform: CSS.Transform.toString(transform), transition }}
                 {...(readOnly ? {} : { ...attributes, ...listeners, "aria-label": `Drag ${item.label} to reorder` })}
                 className={cn(
-                    "relative flex w-full items-center gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-4",
+                    "relative flex w-full items-center gap-3 rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5",
                     !readOnly && "touch-none cursor-grab select-none active:cursor-grabbing hover:border-primary-300 focus-visible:outline-2 focus-visible:outline-primary-500",
                     isDragging && "z-10 border-primary-500 shadow-lg",
                 )}
@@ -60,9 +60,9 @@ function OrderedRow({ item, itemIndex, position, total, readOnly, compact, move 
                     {item.description && <span className="text-[14px] text-neutral-500">{item.description}</span>}
                 </div>
                 {!readOnly && (
-                    <div className="flex shrink-0 flex-col gap-1" onKeyDown={(event) => event.stopPropagation()}>
-                        <button type="button" aria-label={`Move ${item.label} up`} disabled={position === 0} onClick={() => move(-1)} className="rounded-md border border-neutral-300 text-neutral-950 transition-colors hover:text-primary-500 disabled:cursor-not-allowed disabled:opacity-30"><ChevronUp className="size-5" /></button>
-                        <button type="button" aria-label={`Move ${item.label} down`} disabled={position === total - 1} onClick={() => move(1)} className="rounded-md border border-neutral-300 text-neutral-950 transition-colors hover:text-primary-500 disabled:cursor-not-allowed disabled:opacity-30"><ChevronDown className="size-5" /></button>
+                    <div className="flex shrink-0 items-center gap-1" onKeyDown={(event) => event.stopPropagation()}>
+                        <button type="button" aria-label={`Move ${item.label} up`} disabled={position === 0} onClick={() => move(-1)} className="rounded-md border border-neutral-300 p-1 text-neutral-950 transition-colors hover:text-primary-500 disabled:cursor-not-allowed disabled:opacity-30"><ChevronUp className="size-4" /></button>
+                        <button type="button" aria-label={`Move ${item.label} down`} disabled={position === total - 1} onClick={() => move(1)} className="rounded-md border border-neutral-300 p-1 text-neutral-950 transition-colors hover:text-primary-500 disabled:cursor-not-allowed disabled:opacity-30"><ChevronDown className="size-4" /></button>
                     </div>
                 )}
             </div>
