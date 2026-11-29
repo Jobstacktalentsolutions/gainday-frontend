@@ -7,7 +7,7 @@ import type { BackendJobWithSimulation } from "../types/job";
 export const jobToFormValues = (job: BackendJobWithSimulation): Partial<JobPostingFormInput> => ({
     title: job.title ?? "",
     role: job.role ?? "",
-    skillLevel: job.skillLevel ?? "",
+    seniority: job.seniority ?? "",
     skillCategory: job.skillCategory ?? undefined,
     location: job.location ?? "",
     employmentType: job.employmentType ?? "",

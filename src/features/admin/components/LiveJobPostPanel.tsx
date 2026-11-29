@@ -214,9 +214,9 @@ const LiveJobPostsPanel = ({
                       Role: {job.role}
                     </span>
                   )}
-                  {job.skillLevel && (
+                  {job.seniority && (
                     <span className="rounded bg-neutral-100 px-2 py-1 text-[11px] font-medium text-neutral-700">
-                      Level: {job.skillLevel}
+                      Level: {job.seniority}
                     </span>
                   )}
 

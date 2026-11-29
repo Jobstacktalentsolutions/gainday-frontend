@@ -36,7 +36,7 @@ export interface ApplicationDetail extends Application {
         location: string | null;
         employmentType: string | null;
         isRemoteFriendly: boolean;
-        skillLevel: string | null;
+        seniority: string | null;
         requiredSkills: string[];
         salaryRange: JobSalaryRange | null;
         /** ISO 8601 */

@@ -26,7 +26,7 @@ export interface AdminJob {
   isSimulationReady?: boolean;
   simulationTaskCount?: number;
   role?: string;
-  skillLevel?: string;
+  seniority?: string;
   skillCategory?: string;
   location?: string;
   isRemoteFriendly?: boolean;
@@ -92,7 +92,7 @@ export interface AdminJobDetailResponse {
   description: string | null;
   requiredSkills: string[];
   role: string | null;
-  skillLevel: string | null;
+  seniority: string | null;
   skillCategory: string | null;
   companyDescription: string | null;
   isRemoteFriendly: boolean;

@@ -385,10 +385,10 @@ const JobModerationDetailPage = () => {
                 </div>
               )}
 
-              {job.skillLevel && (
+              {job.seniority && (
                 <div className="rounded-lg bg-neutral-50/70 border border-neutral-100 p-3">
                   <span className="text-neutral-500 font-medium">Seniority Level</span>
-                  <p className="text-neutral-900 font-semibold mt-0.5">{job.skillLevel}</p>
+                  <p className="text-neutral-900 font-semibold mt-0.5">{job.seniority}</p>
                 </div>
               )}
 

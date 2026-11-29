@@ -13,7 +13,7 @@ import {
     getTomorrowDateString,
     type JobPostingFormValues,
 } from "../schemas/jobPosting";
-import { EMPLOYMENT_TYPES, SKILL_LEVELS } from "../constants/jobPostingOptions";
+import { EMPLOYMENT_TYPES, SENIORITYS } from "../constants/jobPostingOptions";
 import TaskGenerationModal from "../components/TaskGenerationModal";
 import ImportJobDescriptionModal from "../components/ImportJobDescriptionModal";
 import TaskPromptEditor from "../components/TaskPromptEditor";
@@ -120,7 +120,6 @@ const JobDetailsStep = () => {
         const fieldSetters: Array<[keyof ParsedJobDetails, keyof JobPostingFormValues]> = [
             ["title", "title"],
             ["role", "role"],
-            ["skillLevel", "skillLevel"],
             ["skillCategory", "skillCategory"],
             ["location", "location"],
             ["employmentType", "employmentType"],
@@ -156,7 +155,7 @@ const JobDetailsStep = () => {
         const isValid = await trigger([
             "title",
             "role",
-            "skillLevel",
+            "seniority",
             "skillCategory",
             "company",
             "location",
@@ -207,7 +206,7 @@ const JobDetailsStep = () => {
         reset({
             title: "",
             role: "",
-            skillLevel: "",
+            seniority: "",
             skillCategory: "",
             company: profile?.companyName ?? "",
             location: "",
@@ -350,10 +349,10 @@ const JobDetailsStep = () => {
                     hint="Match the job description to this seniority for better results."
                     hintClassName="text-xs"
                     placeholder="Select a seniority"
-                    error={errors.skillLevel?.message}
-                    {...register("skillLevel")}
+                    error={errors.seniority?.message}
+                    {...register("seniority")}
                 >
-                    {SKILL_LEVELS.map((s) => (
+                    {SENIORITYS.map((s) => (
                         <option key={s} value={s}>{s}</option>
                     ))}
                 </FormSelect>

@@ -23,7 +23,7 @@ const toSalaryBound = (value: unknown): number | null | undefined => {
 const buildBody = (values: Partial<JobPostingFormInput>) => ({
     title: values.title,
     role: values.role,
-    skillLevel: values.skillLevel,
+    seniority: values.seniority,
     skillCategory: values.skillCategory,
     location: values.location,
     employmentType: values.employmentType,

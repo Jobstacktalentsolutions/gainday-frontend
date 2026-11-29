@@ -54,7 +54,7 @@ describe("deadline validation", () => {
         const invalidValues = {
             title: "Frontend Engineer",
             role: "Engineering",
-            skillLevel: "Senior",
+            seniority: "Senior",
             company: "Gainday Inc",
             location: "Remote",
             employmentType: "Full-time",
@@ -82,7 +82,7 @@ describe("deadline validation", () => {
         const validValues = {
             title: "Frontend Engineer",
             role: "Engineering",
-            skillLevel: "Senior",
+            seniority: "Senior",
             company: "Gainday Inc",
             location: "Remote",
             employmentType: "Full-time",
