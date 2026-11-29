@@ -143,61 +143,66 @@ const StagedChatTask = ({ submissionId, taskId }: Props) => {
                     Case file
                 </button>
 
-                <p className="text-sm text-neutral-500" aria-live="polite">
-                    {progress}
-                </p>
-
-                <ol
-                    ref={listRef}
-                    aria-label="Conversation"
-                    className="flex max-h-[55dvh] flex-col gap-4 overflow-y-auto pr-1 md:max-h-[60vh] scroll-smooth"
-                >
-                    {data.transcript.map((entry) => (
-                        <li key={entry.turn} className="flex flex-col gap-3">
-                            <ChatBubble
-                                author="customer"
-                                customerName={data.displayName}
-                                text={entry.customerMessage}
-                                time={turnTimes[entry.turn]}
-                            />
-                            {entry.candidateReply !== null && (
-                                <ChatBubble
-                                    author="candidate"
-                                    text={entry.candidateReply}
-                                    time={entry.candidateSentAt ? timeOf(entry.candidateSentAt) : timeOf(new Date().toISOString())}
-                                />
-                            )}
-                        </li>
-                    ))}
-                </ol>
-
-                {data.status === "IN_PROGRESS" && (
-                    <DockedAnswer><div className="flex flex-col gap-2 bg-white pt-2">
-                        <ReplyBox
-                            value={text}
-                            onChange={setText}
-                            onSend={send}
-                            maxWords={data.wordLimit.max}
-                            disabled={!canReply}
-                            placeholder={data.placeholder}
-                        />
-                        {error && (
-                            <p role="alert" className="text-sm text-error-600">
-                                {error}
-                            </p>
-                        )}
-                    </div></DockedAnswer>
-                )}
-
-                {data.status === "COMPLETE" && (
-                    <p className="text-sm text-neutral-700">The conversation is complete. Your replies are saved.</p>
-                )}
-                {data.status === "INCOMPLETE" && (
-                    <p className="text-sm text-neutral-700">
-                        This conversation closed before it finished. The replies you sent are kept.
-                    </p>
-                )}
             </div>
+
+            <DockedAnswer>
+                <div className="flex w-full flex-col gap-3">
+                    <p className="text-sm text-neutral-500" aria-live="polite">
+                        {progress}
+                    </p>
+
+                    <ol
+                        ref={listRef}
+                        aria-label="Conversation"
+                        className="flex max-h-[45dvh] flex-col gap-4 overflow-y-auto pr-1 scroll-smooth"
+                    >
+                        {data.transcript.map((entry) => (
+                            <li key={entry.turn} className="flex flex-col gap-3">
+                                <ChatBubble
+                                    author="customer"
+                                    customerName={data.displayName}
+                                    text={entry.customerMessage}
+                                    time={turnTimes[entry.turn]}
+                                />
+                                {entry.candidateReply !== null && (
+                                    <ChatBubble
+                                        author="candidate"
+                                        text={entry.candidateReply}
+                                        time={entry.candidateSentAt ? timeOf(entry.candidateSentAt) : timeOf(new Date().toISOString())}
+                                    />
+                                )}
+                            </li>
+                        ))}
+                    </ol>
+
+                    {data.status === "IN_PROGRESS" && (
+                        <div className="flex flex-col gap-2 bg-white pt-2">
+                            <ReplyBox
+                                value={text}
+                                onChange={setText}
+                                onSend={send}
+                                maxWords={data.wordLimit.max}
+                                disabled={!canReply}
+                                placeholder={data.placeholder}
+                            />
+                            {error && (
+                                <p role="alert" className="text-sm text-error-600">
+                                    {error}
+                                </p>
+                            )}
+                        </div>
+                    )}
+
+                    {data.status === "COMPLETE" && (
+                        <p className="text-sm text-neutral-700">The conversation is complete. Your replies are saved.</p>
+                    )}
+                    {data.status === "INCOMPLETE" && (
+                        <p className="text-sm text-neutral-700">
+                            This conversation closed before it finished. The replies you sent are kept.
+                        </p>
+                    )}
+                </div>
+            </DockedAnswer>
 
             {sheetOpen && (
                 <div

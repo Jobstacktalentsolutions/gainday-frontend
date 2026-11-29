@@ -8,7 +8,7 @@ export function initialsOf(name: string): string {
         .join("");
 }
 
-/** Ctrl+Enter (or Cmd+Enter) sends. A plain Enter keeps the newline. */
-export function isSendShortcut(event: { key: string; ctrlKey: boolean; metaKey: boolean }): boolean {
-    return event.key === "Enter" && (event.ctrlKey || event.metaKey);
+/** Enter sends. Shift+Enter adds a new line, and Enter during IME composition is left to the input method. */
+export function isSendShortcut(event: { key: string; shiftKey: boolean; nativeEvent: { isComposing: boolean } }): boolean {
+    return event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing;
 }

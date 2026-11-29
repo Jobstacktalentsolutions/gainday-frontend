@@ -29,16 +29,16 @@ describe("ReplyBox", () => {
         expect(screen.getByRole("button", { name: "Send" })).toBeEnabled();
     });
 
-    it("sends on Ctrl+Enter when the reply is within the limit", () => {
+    it("sends on Enter, and keeps a new line on Shift+Enter", () => {
         const onSend = vi.fn();
         render(<Harness maxWords={10} onSend={onSend} />);
         const box = screen.getByRole("textbox", { name: "Your reply" });
 
         fireEvent.change(box, { target: { value: "Sorry about the delay." } });
-        fireEvent.keyDown(box, { key: "Enter", ctrlKey: false, metaKey: false });
+        fireEvent.keyDown(box, { key: "Enter", shiftKey: true });
         expect(onSend).not.toHaveBeenCalled();
 
-        fireEvent.keyDown(box, { key: "Enter", ctrlKey: true, metaKey: false });
+        fireEvent.keyDown(box, { key: "Enter", shiftKey: false });
         expect(onSend).toHaveBeenCalledTimes(1);
     });
 
