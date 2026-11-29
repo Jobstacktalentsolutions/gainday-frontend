@@ -4,7 +4,7 @@ import { answerBoxHeight } from "./answerBoxSizing";
 interface Props {
     value: string;
     onChange: (value: string) => void;
-    placeholder?: string;
+    placeholder?: string | null;
     ariaLabel: string;
     maxWords?: number;
 }

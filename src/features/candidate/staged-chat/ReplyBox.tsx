@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from "react";
-import { cn } from "@/lib/utils";
-import { capResponse, countWords, limitState, limitTextClass } from "../utils/responseLimits";
+import { capResponse, countWords } from "../utils/responseLimits";
+import WordCounter from "../components/WordCounter";
 import { isSendShortcut } from "./chatHelpers";
 
 interface Props {
@@ -17,7 +17,6 @@ interface Props {
 // from 90% of it and turns red once it is reached.
 const ReplyBox = ({ value, onChange, onSend, maxWords, disabled, placeholder }: Props) => {
     const words = countWords(value);
-    const state = limitState(words, maxWords);
     const empty = value.trim() === "";
     const canSend = !disabled && !empty;
 
@@ -41,17 +40,7 @@ const ReplyBox = ({ value, onChange, onSend, maxWords, disabled, placeholder }: 
                 className="w-full resize-y rounded-xl border border-neutral-200 px-4 py-3 text-[15px] text-neutral-900 outline-none placeholder:text-neutral-400 focus:border-primary-500 disabled:bg-neutral-50"
             />
             <div className="flex items-center justify-between gap-3">
-                <span
-                    aria-live="polite"
-                    className={cn(
-                        "text-sm",
-                        state === "warning" && "text-warning-600",
-                        state === "ok" && "text-neutral-500",
-                        limitTextClass(state),
-                    )}
-                >
-                    {words} / {maxWords} words
-                </span>
+                <WordCounter words={words} maxWords={maxWords} />
                 <button
                     type="button"
                     onClick={onSend}

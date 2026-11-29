@@ -17,6 +17,7 @@ import { useJobSimulation } from "../hooks/useJobSimulation";
 import { useStartSubmission, useSubmitSimulation } from "../hooks/useSubmission";
 import { useSimulationRunStore, type TaskAnswer } from "../store/useSimulationRunStore";
 import { useSimulationTimer } from "../hooks/useSimulationTimer";
+import { cn } from "@/lib/utils";
 import { useConnectionMonitor } from "../hooks/useConnectionMonitor";
 import { useAutosaveAnswer } from "../hooks/useAutosaveAnswer";
 import { useTabVisibilityGuard } from "../hooks/useTabVisibilityGuard";
@@ -370,8 +371,10 @@ export default function TaskRunner() {
 
                 <div className="flex shrink-0 items-center gap-3 lg:gap-4">
                     <div
-                        className={`flex h-9 items-center gap-1.5 rounded px-2.5 ${timer.isWarning ? "bg-error-500" : "bg-primary-950"
-                            }`}
+                        className={cn(
+                            "flex h-9 items-center gap-1.5 rounded px-2.5 transition-colors duration-500 motion-reduce:transition-none",
+                            timer.isWarning ? "motion-safe:animate-pulse bg-error-500" : timer.isApproaching ? "bg-warning-500" : "bg-primary-950",
+                        )}
                     >
                         <Timer className="size-4 text-neutral-50" />
                         <span className="text-xl leading-6 tabular-nums text-neutral-50">

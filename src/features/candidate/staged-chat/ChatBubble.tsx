@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Check } from "@/components/ui/icons";
 import { initialsOf } from "./chatHelpers";
 
 interface Props {
@@ -34,7 +35,12 @@ const ChatBubble = ({ author, customerName = "", text, time }: Props) => {
                 >
                     {text}
                 </p>
-                {time && <time className="text-[11px] text-neutral-400">{time}</time>}
+                {time && (
+                    <span className="flex items-center gap-1 text-[11px] text-neutral-400">
+                        {isCandidate && <Check aria-label="Sent" className="size-3 text-primary-500" />}
+                        <time>{time}</time>
+                    </span>
+                )}
             </div>
         </div>
     );

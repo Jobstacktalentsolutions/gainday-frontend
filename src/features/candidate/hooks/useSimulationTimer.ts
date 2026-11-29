@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+const APPROACHING_THRESHOLD_SECONDS = 10 * 60;
 const WARNING_THRESHOLD_SECONDS = 5 * 60;
 
 function computeRemainingSeconds(endTimestamp: number | null): number {
@@ -37,6 +38,7 @@ export function useSimulationTimer(endTimestamp: number | null) {
   return {
     remainingSeconds,
     formatted,
+    isApproaching: remainingSeconds <= APPROACHING_THRESHOLD_SECONDS && remainingSeconds > 0,
     isWarning: remainingSeconds <= WARNING_THRESHOLD_SECONDS && remainingSeconds > 0,
     // Only report expired when there is an active endTimestamp — a null timestamp
     // means no run is in progress yet (or the store hasn't initialised), so we must

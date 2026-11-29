@@ -1,5 +1,7 @@
 import type { NumericTableCandidateComponent, NumericTableResponse } from "../../types/simulation";
 import TaskChart from "@/features/simulation-tasks/charts/TaskChart";
+import { cn } from "@/lib/utils";
+import { SHEET_CELL, SHEET_HEAD_CELL, SHEET_HEAD_STYLE, SHEET_TABLE, SHEET_WRAPPER, SheetLetterRow } from "@/components/ui/spreadsheet";
 
 interface Props {
     component: NumericTableCandidateComponent;
@@ -14,6 +16,7 @@ const NumericTableAnswer = ({ component, response, onChange, readOnly, reference
     const values =
         response === null ? component.rowLabels.map(() => component.columnLabels.map(() => null)) : response.values;
     const paired = referenceTable && referenceTable.rows.length === component.rowLabels.length && referenceTable.rows.every((row, index) => row[0] === component.rowLabels[index]);
+    const headerCount = 1 + (paired ? referenceTable.columns.length - 1 : 0) + component.columnLabels.length;
 
     const setCell = (row: number, column: number, raw: string) => {
         const next = values.map((cells) => [...cells]);
@@ -23,14 +26,15 @@ const NumericTableAnswer = ({ component, response, onChange, readOnly, reference
 
     return (
         <div className="w-full">
-        <div className="w-full overflow-x-auto rounded-xl border border-neutral-200">
-            <table className="w-full text-left text-[13px]">
-                <thead className="bg-neutral-50">
+        <div className={SHEET_WRAPPER}>
+            <table className={SHEET_TABLE}>
+                <thead>
+                    <SheetLetterRow count={headerCount} />
                     <tr>
-                        <th className="px-3.5 py-2.5 font-medium text-neutral-700" />
-                        {paired && referenceTable.columns.slice(1).map((label, index) => <th key={index} className="px-3.5 py-2.5 font-medium text-neutral-700">{label}</th>)}
+                        <th style={SHEET_HEAD_STYLE} className={SHEET_HEAD_CELL} />
+                        {paired && referenceTable.columns.slice(1).map((label, index) => <th key={index} style={SHEET_HEAD_STYLE} className={SHEET_HEAD_CELL}>{label}</th>)}
                         {component.columnLabels.map((label) => (
-                            <th key={label} className="px-3.5 py-2.5 font-medium text-neutral-700 align-bottom">
+                            <th key={label} style={SHEET_HEAD_STYLE} className={cn(SHEET_HEAD_CELL, "align-bottom")}>
                                 {label}
                             </th>
                         ))}
@@ -38,11 +42,11 @@ const NumericTableAnswer = ({ component, response, onChange, readOnly, reference
                 </thead>
                 <tbody>
                     {component.rowLabels.map((rowLabel, row) => (
-                        <tr key={rowLabel} className="border-t border-neutral-200">
-                            <th className="px-3.5 py-2.5 text-left font-medium text-neutral-950">{rowLabel}</th>
-                            {paired && referenceTable.rows[row].slice(1).map((value, index) => <td key={index} className="px-3.5 py-2.5">{value}</td>)}
+                        <tr key={rowLabel}>
+                            <th className={cn(SHEET_CELL, "text-left font-medium")}>{rowLabel}</th>
+                            {paired && referenceTable.rows[row].slice(1).map((value, index) => <td key={index} className={SHEET_CELL}>{value}</td>)}
                             {component.columnLabels.map((label, column) => (
-                                <td key={label} className="px-3.5 py-1.5">
+                                <td key={label} className={cn(SHEET_CELL, "py-1")}>
                                     <input
                                         type="number"
                                         readOnly={readOnly}

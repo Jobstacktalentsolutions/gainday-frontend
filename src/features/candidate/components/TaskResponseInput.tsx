@@ -1,14 +1,9 @@
-import { cn } from "@/lib/utils";
 import { INTERFACE_ANSWER_RENDERERS } from "./interfaceAnswers/registry";
 import { TaskObjectiveOptions } from "./TaskObjectiveOptions";
 import { AnswerCounter, DockedAnswer } from "./interfaceAnswers/AnswerDock";
+import WordCounter from "./WordCounter";
 import type { CandidateSimulationTask } from "../types/simulation";
-import {
-    capResponse,
-    countWords,
-    limitState,
-    limitTextClass,
-} from "../utils/responseLimits";
+import { capResponse, countWords } from "../utils/responseLimits";
 
 interface TaskResponseInputProps {
     task: CandidateSimulationTask;
@@ -42,7 +37,6 @@ export function TaskResponseInput({
     const Renderer = INTERFACE_ANSWER_RENDERERS[task.interfaceType];
     const wordCount = countWords(value);
     const wordLimit = wordLimitOf(task.interfacePayload);
-    const wordState = limitState(wordCount, wordLimit.max);
     const setResponse = (next: string) => onChange(capResponse(next, wordLimit.max));
 
     const objectiveSlot = (
@@ -50,7 +44,7 @@ export function TaskResponseInput({
     );
 
     return (
-        <AnswerCounter.Provider value={<div className="flex justify-end text-sm"><span className={cn(limitTextClass(wordState))}>{wordCount} / {wordLimit.max} words</span></div>}><div className="flex w-full flex-col gap-2">
+        <AnswerCounter.Provider value={<div className="flex justify-end"><WordCounter words={wordCount} maxWords={wordLimit.max} /></div>}><div className="flex w-full flex-col gap-2">
             {Renderer ? (
                 <Renderer
                     payload={task.interfacePayload}
