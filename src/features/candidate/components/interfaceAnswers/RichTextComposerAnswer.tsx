@@ -4,6 +4,7 @@ import { MARKDOWN_PLUGINS } from "@/lib/markdown";
 import TaskPromptEditor from "@/features/employer/components/TaskPromptEditor";
 import type { RichTextComposerPayload, CaseFileRichTextComposerPayload } from "@/features/simulation-tasks/types";
 import { WrittenAnswer } from "./AnswerDock";
+import ComposerWindow from "./ComposerWindow";
 
 interface Props {
     payload: RichTextComposerPayload | CaseFileRichTextComposerPayload;
@@ -24,12 +25,13 @@ const RichTextComposerAnswer = ({ payload, value, onChange, objectiveSlot, readO
                 <ReactMarkdown remarkPlugins={MARKDOWN_PLUGINS}>{value}</ReactMarkdown>
             </div>
         ) : (
-            <WrittenAnswer><TaskPromptEditor
+            <WrittenAnswer><ComposerWindow><TaskPromptEditor
+                frameless
                 value={value}
                 onChange={onChange}
                 placeholder={payload.placeholder ?? "Write your response..."}
                 contentClassName="min-h-40 max-h-[60dvh] resize-y overflow-auto"
-            /></WrittenAnswer>
+            /></ComposerWindow></WrittenAnswer>
         )}
     </div>
 );

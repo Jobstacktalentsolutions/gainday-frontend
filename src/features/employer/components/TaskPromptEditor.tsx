@@ -17,6 +17,8 @@ interface TaskPromptEditorProps {
     // scrollbar for long-form fields (e.g. "max-h-64 overflow-y-auto") instead of the default
     // grow-with-content behavior.
     contentClassName?: string;
+    // Drop the editor's own border and radius when a parent frame already provides them.
+    frameless?: boolean;
 }
 
 const ToolbarButton = ({
@@ -58,7 +60,7 @@ const getMarkdown = (editor: Editor | null | undefined): string => {
     return storage?.markdown?.getMarkdown?.() ?? "";
 };
 
-const TaskPromptEditor = ({ value, onChange, error, placeholder, contentClassName }: TaskPromptEditorProps) => {
+const TaskPromptEditor = ({ value, onChange, error, placeholder, contentClassName, frameless }: TaskPromptEditorProps) => {
     const safeValue = value ?? "";
     const editor = useEditor({
         extensions: [
@@ -96,8 +98,8 @@ const TaskPromptEditor = ({ value, onChange, error, placeholder, contentClassNam
         <div className="flex flex-col gap-1.5 text-left">
             <div
                 className={cn(
-                    "rounded-xl border bg-white transition-all duration-200",
-                    "border-neutral-200",
+                    "bg-white transition-all duration-200",
+                    frameless ? "border-0" : "rounded-xl border border-neutral-200",
                     hasError && "border-error-400 ring-3 ring-error-400/20"
                 )}
             >
