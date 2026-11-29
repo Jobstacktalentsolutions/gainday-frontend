@@ -7,7 +7,7 @@ interface Props {
 }
 
 const SingleBestActionAnswer = ({ component, response, onChange }: Props) => (
-    <div className="flex w-full flex-col gap-6">
+    <div className="flex w-full flex-col gap-3">
         {component.options.map((option, index) => {
             const letter = String.fromCharCode(65 + index);
             const isSelected = response === index;
@@ -16,7 +16,7 @@ const SingleBestActionAnswer = ({ component, response, onChange }: Props) => (
                     key={option}
                     type="button"
                     onClick={() => onChange(index)}
-                    className="flex w-full items-center gap-6 rounded-xl border border-[#e6e6e8] px-6 py-3 text-left transition-colors hover:border-primary-300"
+                    className="flex w-full items-center gap-3 rounded-xl border border-[#e6e6e8] px-4 py-2.5 text-left transition-colors hover:border-primary-300"
                 >
                     <span
                         className={`flex size-5 shrink-0 items-center justify-center rounded-full border ${isSelected ? "border-primary-500 bg-primary-500" : "border-neutral-200"

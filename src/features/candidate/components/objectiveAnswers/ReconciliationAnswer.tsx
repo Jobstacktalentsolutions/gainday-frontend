@@ -23,7 +23,7 @@ const ReconciliationAnswer = ({ component, response, onChange }: Props) => {
             {component.items.map((item, index) => (
                 <div
                     key={item}
-                    className="flex w-full items-center justify-between gap-4 rounded-xl border border-[#e6e6e8] px-6 py-3"
+                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#e6e6e8] px-4 py-2.5"
                 >
                     <span className="text-[16px] text-primary-950">{item}</span>
                     <select

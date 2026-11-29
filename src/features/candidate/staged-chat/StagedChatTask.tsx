@@ -154,7 +154,7 @@ const StagedChatTask = ({ submissionId, taskId }: Props) => {
                     <ol
                         ref={listRef}
                         aria-label="Conversation"
-                        className="flex max-h-[45dvh] flex-col gap-4 overflow-y-auto pr-1 scroll-smooth"
+                        className="flex max-h-[45dvh] flex-col gap-3 overflow-y-auto pr-1 scroll-smooth"
                     >
                         {data.transcript.map((entry) => (
                             <li key={entry.turn} className="flex flex-col gap-3">

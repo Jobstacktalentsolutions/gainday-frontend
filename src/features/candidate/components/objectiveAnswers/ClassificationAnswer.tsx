@@ -66,7 +66,7 @@ const ClassificationAnswer = ({ component, response, onChange, readOnly }: Props
     };
     return (
         <DndContext sensors={sensors} onDragStart={({ active }) => setActiveItem(String(active.id).slice(5))} onDragEnd={handleDragEnd} onDragCancel={() => setActiveItem(null)}>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3">
                 {!readOnly && <p className="text-xs text-neutral-600">Drag each item into a bucket, or choose a bucket from the list.</p>}
                 {unassigned.length > 0 && <div className="flex flex-col gap-1.5">
                     <h3 className="text-xs font-medium text-neutral-700">Unassigned <span className="text-neutral-500">({unassigned.length})</span></h3>

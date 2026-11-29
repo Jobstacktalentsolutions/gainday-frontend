@@ -23,7 +23,7 @@ const MultiSelectUnderConstraintAnswer = ({ component, response, onChange }: Pro
             <p className="text-[14px] text-neutral-600">
                 Select exactly {component.selectCount} ({selected.length}/{component.selectCount} chosen)
             </p>
-            <div className="flex w-full flex-col gap-6">
+            <div className="flex w-full flex-col gap-3">
                 {component.options.map((option, index) => {
                     const letter = String.fromCharCode(65 + index);
                     const isSelected = selected.includes(index);
@@ -34,7 +34,7 @@ const MultiSelectUnderConstraintAnswer = ({ component, response, onChange }: Pro
                             type="button"
                             disabled={isDisabled}
                             onClick={() => toggle(index)}
-                            className="flex w-full items-center gap-6 rounded-xl border border-[#e6e6e8] px-6 py-3 text-left transition-colors hover:border-primary-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[#e6e6e8]"
+                            className="flex w-full items-center gap-3 rounded-xl border border-[#e6e6e8] px-4 py-2.5 text-left transition-colors hover:border-primary-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[#e6e6e8]"
                         >
                             <span
                                 className={`flex size-5 shrink-0 items-center justify-center rounded border ${isSelected ? "border-primary-500 bg-primary-500" : "border-neutral-200"
