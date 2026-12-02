@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Loader2 } from "@/components/ui/icons";
+import { ClipboardPaste, Loader2 } from "@/components/ui/icons";
 import { FormTextarea } from "@/components/form/FormTextarea";
-import { Button } from "@/components/ui/button";
+import { ActionButton } from "@/components/ui/ActionButton";
 import {
     Dialog,
     DialogContent,
@@ -58,47 +58,46 @@ const ImportJobDescriptionModal = ({
 
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
-            <DialogContent className="w-full max-w-xl sm:max-w-xl p-6 sm:p-7">
-                <DialogHeader>
-                    <DialogTitle className="text-xl font-semibold text-neutral-900">
+            <DialogContent className="w-full max-w-xl gap-6 overflow-y-auto rounded-2xl p-6 sm:max-w-xl sm:p-8">
+                <DialogHeader className="gap-2">
+                    <DialogTitle className="text-2xl leading-8 tracking-[-0.32px] text-primary-950 sm:text-[32px] sm:leading-9.5">
                         Paste job description
                     </DialogTitle>
-                    <DialogDescription className="text-sm text-neutral-500">
-                        Paste an existing job description. We'll fill in the form and rewrite the description for candidates.
+                    <DialogDescription className="text-base text-neutral-700">
+                        We&apos;ll fill the form and rewrite the description.
+                        {hasExistingContent && " Filled fields will be replaced."}
                     </DialogDescription>
                 </DialogHeader>
 
                 <FormTextarea
-                    label="Paste job description"
+                    label="Job description"
                     hideLabel
-                    rows={12}
-                    placeholder="Paste the job description here..."
+                    rows={10}
+                    placeholder="Paste the job description"
                     value={rawText}
                     disabled={isParsing}
-                    error={isTooShort ? `Paste at least ${MIN_RAW_TEXT_LENGTH} characters so Gainday has enough to work with.` : undefined}
+                    error={isTooShort ? `Paste at least ${MIN_RAW_TEXT_LENGTH} characters.` : undefined}
                     onChange={(e) => setRawText(e.target.value)}
                 />
 
-                {hasExistingContent && (
-                    <p className="text-sm text-neutral-500">
-                        Fields already filled in the form will be replaced.
-                    </p>
-                )}
-
                 {parseMutation.isError && !isParsing && (
                     <p role="alert" className="text-sm text-error-500">
-                        Couldn't parse that description. Try again.
+                        Couldn&apos;t parse this. Try again.
                     </p>
                 )}
 
-                <DialogFooter className="pt-3">
-                    <Button variant="outline" onClick={() => handleOpenChange(false)} disabled={isParsing}>
+                <DialogFooter className="flex-row justify-end gap-3 pt-2">
+                    <ActionButton variant="outline" size="md" onClick={() => handleOpenChange(false)} disabled={isParsing}>
                         Cancel
-                    </Button>
-                    <Button onClick={handleSubmit} disabled={!canSubmit}>
-                        {isParsing && <Loader2 className="animate-spin" aria-hidden="true" />}
-                        {isParsing ? "Parsing..." : "Paste"}
-                    </Button>
+                    </ActionButton>
+                    <ActionButton variant="primary" size="md" onClick={handleSubmit} disabled={!canSubmit}>
+                        {isParsing ? (
+                            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                            <ClipboardPaste className="size-4" aria-hidden="true" />
+                        )}
+                        {isParsing ? "Parsing" : "Paste"}
+                    </ActionButton>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
