@@ -8,6 +8,8 @@ import { JobBoardHeader } from "../components/JobBoardHeader";
 import { JobNotFoundState } from "../components/JobNotFoundState";
 import { ApplyDialog } from "../components/ApplyDialog";
 import { CompleteProfileDialog } from "../components/CompleteProfileDialog";
+import { PromptDialog } from "@/components/ui/PromptDialog";
+import { AUTH_ROLES } from "@/features/auth/utils/roles";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { StepContinueButton } from "@/components/ui/StepNavigationButtons";
 import { useJobDetails } from "../hooks/useJobDetails";
@@ -32,6 +34,7 @@ export default function JobDetailsPage() {
     const { canStartSimulation } = useSimulationDeviceCheck();
     const [authPromptOpen, setAuthPromptOpen] = useState(false);
     const [profilePromptOpen, setProfilePromptOpen] = useState(false);
+    const [nonCandidatePromptOpen, setNonCandidatePromptOpen] = useState(false);
 
     const isApplied = Boolean(job && appliedSet.has(job.id));
     const isClosed = job?.status === "CLOSED";
@@ -91,6 +94,10 @@ export default function JobDetailsPage() {
         }
         if (isClosed) return;
         if (isAuthenticated) {
+            if (user?.role !== AUTH_ROLES.candidate) {
+                setNonCandidatePromptOpen(true);
+                return;
+            }
             if (user?.isProfileComplete === false) {
                 setProfilePromptOpen(true);
                 return;
@@ -260,6 +267,14 @@ export default function JobDetailsPage() {
                 onOpenChange={setAuthPromptOpen}
                 onSignUp={handleSignUp}
                 onSignIn={handleSignIn}
+            />
+            <PromptDialog
+                open={nonCandidatePromptOpen}
+                onOpenChange={setNonCandidatePromptOpen}
+                title="You can't apply with this account"
+                description="Applications are only available to job seeker accounts. Sign in with a job seeker account, or create one, to apply for this role."
+                actionLabel="Got it"
+                onAction={() => setNonCandidatePromptOpen(false)}
             />
             <CompleteProfileDialog
                 open={profilePromptOpen}
