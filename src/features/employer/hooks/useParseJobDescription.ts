@@ -5,7 +5,6 @@ import { apiClient } from "@/lib/api/client";
 export interface ParsedJobDetails {
     title?: string;
     role?: JobRole;
-    skillCategory?: string;
     location?: string;
     employmentType?: string;
     deadline?: string;

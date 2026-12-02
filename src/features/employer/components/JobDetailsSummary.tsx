@@ -68,7 +68,6 @@ const JobDetailsSummary = ({ onEdit }: JobDetailsSummaryProps) => {
 
       {/* Grid: Category | Employment type, Location | Salary, Deadline */}
       <div className="grid grid-cols-2 gap-x-6 gap-y-5">
-        <SummaryRow label="Category" value={values.skillCategory} />
         <SummaryRow label="Employment type" value={values.employmentType} />
         <SummaryRow label="Location" value={locationDisplay} />
         <SummaryRow label="Salary" value={salaryRange} hideWhenEmpty />

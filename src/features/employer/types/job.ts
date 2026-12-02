@@ -33,7 +33,6 @@ export interface BackendJobWithSimulation {
     description: string | null;
     role: string | null;
     seniority: string | null;
-    skillCategory: string | null;
     companyDescription: string | null;
     location: string | null;
     employmentType: string | null;

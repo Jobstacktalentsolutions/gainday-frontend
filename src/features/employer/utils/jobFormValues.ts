@@ -8,7 +8,6 @@ export const jobToFormValues = (job: BackendJobWithSimulation): Partial<JobPosti
     title: job.title ?? "",
     role: job.role ?? "",
     seniority: job.seniority ?? "",
-    skillCategory: job.skillCategory ?? undefined,
     location: job.location ?? "",
     employmentType: job.employmentType ?? "",
     deadline: job.applicationDeadline ? job.applicationDeadline.slice(0, 10) : "",

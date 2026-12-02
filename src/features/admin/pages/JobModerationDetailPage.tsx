@@ -378,13 +378,6 @@ const JobModerationDetailPage = () => {
                 </div>
               )}
 
-              {job.skillCategory && (
-                <div className="rounded-lg bg-neutral-50/70 border border-neutral-100 p-3">
-                  <span className="text-neutral-500 font-medium">Domain Category</span>
-                  <p className="text-neutral-900 font-semibold mt-0.5">{job.skillCategory}</p>
-                </div>
-              )}
-
               {job.seniority && (
                 <div className="rounded-lg bg-neutral-50/70 border border-neutral-100 p-3">
                   <span className="text-neutral-500 font-medium">Seniority Level</span>

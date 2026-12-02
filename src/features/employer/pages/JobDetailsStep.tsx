@@ -74,7 +74,6 @@ const JobDetailsStep = () => {
         formValues.companyDescription?.trim() ||
         formValues.businessProblem?.trim() ||
         formValues.location?.trim() ||
-        formValues.skillCategory?.trim() ||
         formValues.salaryFrom ||
         formValues.salaryTo ||
         formValues.deadline
@@ -108,7 +107,6 @@ const JobDetailsStep = () => {
         const fieldSetters: Array<[keyof ParsedJobDetails, keyof JobPostingFormValues]> = [
             ["title", "title"],
             ["role", "role"],
-            ["skillCategory", "skillCategory"],
             ["location", "location"],
             ["employmentType", "employmentType"],
             ["deadline", "deadline"],
@@ -144,7 +142,6 @@ const JobDetailsStep = () => {
             "title",
             "role",
             "seniority",
-            "skillCategory",
             "company",
             "location",
             "employmentType",
@@ -195,7 +192,6 @@ const JobDetailsStep = () => {
             title: "",
             role: "",
             seniority: "",
-            skillCategory: "",
             company: profile?.companyName ?? "",
             location: "",
             employmentType: "",
@@ -285,8 +281,8 @@ const JobDetailsStep = () => {
                     />
                 </div>
 
-                {/* Industry + sub-domain — side by side. Both are searchable; the sub-domain also takes free text. */}
-                <div className="grid gap-6 sm:grid-cols-2">
+                {/* Industry, specialism and seniority in one row. Industry and specialism are wider; both are searchable and the specialism also takes free text. */}
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-[2fr_2fr_1.25fr] lg:col-span-2">
                     <FormCombobox
                         label="Industry"
                         required
@@ -305,7 +301,6 @@ const JobDetailsStep = () => {
                         value={subRole}
                         onChange={setSubRole}
                     />
-                </div>
 
                 <FormSelect
                     label="Seniority"
@@ -320,15 +315,6 @@ const JobDetailsStep = () => {
                         <option key={s} value={s}>{s}</option>
                     ))}
                 </FormSelect>
-
-                {/* Skill category — optional, full width */}
-                <div className="lg:col-span-2">
-                    <JobFormInput
-                        label="Skill category"
-                        placeholder="e.g Credit Risk"
-                        error={errors.skillCategory?.message}
-                        {...register("skillCategory")}
-                    />
                 </div>
 
                 {/* Company (read-only, from the employer's profile) + Location — side by side */}

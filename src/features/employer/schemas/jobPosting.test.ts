@@ -127,7 +127,7 @@ describe("job details text validation", () => {
     });
 
     it("allows optional fields to be left empty", () => {
-        const result = jobDetailsSchema.safeParse({ ...validValues, businessProblem: "", skillCategory: "" });
+        const result = jobDetailsSchema.safeParse({ ...validValues, businessProblem: "" });
         expect(result.success).toBe(true);
     });
 });

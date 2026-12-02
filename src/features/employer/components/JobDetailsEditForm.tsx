@@ -36,7 +36,6 @@ const JobDetailsEditForm = ({ onDone, isSaving }: JobDetailsEditFormProps) => {
   const handleDone = async () => {
     const valid = await trigger([
       "title",
-      "skillCategory",
       "location",
       "employmentType",
       "deadline",
@@ -67,14 +66,8 @@ const JobDetailsEditForm = ({ onDone, isSaving }: JobDetailsEditFormProps) => {
         </button>
       </div>
 
-      {/* Skill category + Employment type */}
+      {/* Employment type */}
       <div className="grid grid-cols-2 gap-4">
-        <JobFormInput
-          label="Skill category"
-          error={errors.skillCategory?.message}
-          {...register("skillCategory")}
-        />
-
         <div className="flex flex-col gap-1.5">
           <FormSelect
             label="Employment type"

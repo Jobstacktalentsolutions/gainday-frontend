@@ -51,7 +51,6 @@ export const jobDetailsBaseSchema = z.object({
     title: meaningfulText(3, "Job title is required"),
     role: meaningfulText(1, "Select or enter a role"),
     seniority: meaningfulText(1, "Select a seniority"),
-    skillCategory: meaningfulText(0, "").optional(),
     company: z.string().min(1),
     location: meaningfulText(1, "Location is required"),
     employmentType: meaningfulText(1, "Select an employment type"),

@@ -22,7 +22,6 @@ const draft = (overrides: Record<string, unknown> = {}) =>
         title: "Account Executive",
         role: "Sales",
         seniority: "Mid",
-        skillCategory: null,
         location: "London, UK",
         employmentType: "Full-time",
         applicationDeadline: null,

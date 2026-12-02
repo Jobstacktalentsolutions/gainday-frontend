@@ -7,7 +7,6 @@ export const JOB_POSTING_DEFAULT_VALUES: Partial<JobPostingFormValues> = {
     location: "",
     employmentType: "",
     seniority: "",
-    skillCategory: "",
     description: "",
     businessProblem: "",
     deadline: "",
