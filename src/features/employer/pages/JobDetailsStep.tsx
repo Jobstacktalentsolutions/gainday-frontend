@@ -26,28 +26,16 @@ import { useJobDraftStore } from "../stores/useJobDraftStore";
 import { wizardPath } from "../utils/wizardPath";
 
 import { FormSelect } from "@/components/form/FormSelect";
+import { FormCombobox } from "@/components/form/FormCombobox";
+import { useRoleOptions } from "../hooks/useRoleOptions";
+import { joinRole, splitRole } from "../utils/roleFields";
 import { FormTextarea } from "@/components/form/FormTextarea";
 import { JobFormInput } from "@/components/form/JobFormInput";
 import { SalaryField } from "@/components/form/SalaryField";
 import { StepSecondaryButton, StepContinueButton } from "@/components/ui/StepNavigationButtons";
 
-// The roles the engine has modules for. A role is a top-level domain; a sub-role is written after it
-// (e.g. "Finance > Private Equity") when the posting or the employer names one.
-const ROLES = [
-    { value: "Finance", label: "Finance" },
-    { value: "Sales", label: "Sales" },
-    { value: "Customer Service", label: "Customer Service" },
-];
-
-// Jobs saved before the form used category labels store these values. They show under their label.
-const LEGACY_ROLE_LABELS: Record<string, string> = { FINANCE: "Finance", SALES: "Sales" };
-const normaliseRole = (value: string | undefined | null): string =>
-    value ? (LEGACY_ROLE_LABELS[value] ?? value) : "";
-// Sentinel for the "Add Yours" option — never itself saved as the role value; picking it just
-// switches the field into free-text mode. The AI generation pipeline accepts any role text (a
-// purpose-built role module if one's registered for it, otherwise a generic fallback — see
-// backend's RoleRegistry.resolve), so a custom role here is a first-class value, not a workaround.
-const CUSTOM_ROLE_VALUE = "__custom__";
+// Label for the second role field (the sub-role within the industry). Change it here to rename it.
+const SUB_DOMAIN_LABEL = "Specialism";
 
 interface JobPostingOutletContext {
     onSaveAndExit: () => void;
@@ -92,13 +80,13 @@ const JobDetailsStep = () => {
         formValues.deadline
     );
 
-    // The role as the select shows it. A role that is not a preset (an inferred "Finance > Private
-    // Equity", or one saved earlier) appears as its own option, so the employer can keep it or pick another.
-    const roleValue = normaliseRole(formValues.role);
-    const isPresetRole = useMemo(() => ROLES.some((r) => r.value === roleValue), [roleValue]);
-    const [customRoleActive, setCustomRoleActive] = useState(false);
-    // Free-text mode only when the employer picks "Add yours..." (see the select below).
-    const isCustomRole = customRoleActive;
+    // The stored role "Industry > Sub-role" shown as two fields. Changing the industry clears nothing
+    // else; the sub-domain stays as typed until the employer changes it.
+    const { industry, subRole } = splitRole(formValues.role);
+    const { data: roleOptions } = useRoleOptions();
+    const subRoleSuggestions = roleOptions?.subRolesByIndustry[industry] ?? [];
+    const setIndustry = (next: string) => setValue("role", next, { shouldValidate: true });
+    const setSubRole = (next: string) => setValue("role", joinRole(industry, next), { shouldValidate: true });
 
     const minDeadline = useMemo(() => getTomorrowDateString(), []);
 
@@ -222,7 +210,6 @@ const JobDetailsStep = () => {
             tasks: [],
         });
         setIsDescriptionAiGenerated(false);
-        setCustomRoleActive(false);
         toast.success("All fields cleared");
     };
 
@@ -298,50 +285,27 @@ const JobDetailsStep = () => {
                     />
                 </div>
 
-                {/* Role + Seniority — side by side */}
-                {isCustomRole ? (
-                    <div className="flex flex-col gap-1.5">
-                        <JobFormInput
-                            label="Role"
-                            required
-                            placeholder="e.g. Customer Support"
-                            error={errors.role?.message}
-                            {...register("role")}
-                        />
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setCustomRoleActive(false);
-                                setValue("role", "", { shouldValidate: true });
-                            }}
-                            className="self-start text-xs text-primary-500 hover:underline"
-                        >
-                            Choose from the list instead
-                        </button>
-                    </div>
-                ) : (
-                    <FormSelect
-                        label="Role"
-                        placeholder="Select a role"
+                {/* Industry + sub-domain — side by side. Both are searchable; the sub-domain also takes free text. */}
+                <div className="grid gap-6 sm:grid-cols-2">
+                    <FormCombobox
+                        label="Industry"
+                        required
+                        placeholder="Select an industry"
                         error={errors.role?.message}
-                        value={roleValue}
-                        onChange={(e) => {
-                            const { value } = e.target;
-                            if (value === CUSTOM_ROLE_VALUE) {
-                                setCustomRoleActive(true);
-                                setValue("role", "", { shouldValidate: false });
-                            } else {
-                                setValue("role", value, { shouldValidate: true });
-                            }
-                        }}
-                    >
-                        {roleValue !== "" && !isPresetRole ? <option value={roleValue}>{roleValue}</option> : null}
-                        {ROLES.map((r) => (
-                            <option key={r.value} value={r.value}>{r.label}</option>
-                        ))}
-                        <option value={CUSTOM_ROLE_VALUE}>Add yours...</option>
-                    </FormSelect>
-                )}
+                        options={roleOptions?.industries ?? []}
+                        value={industry}
+                        onChange={setIndustry}
+                    />
+                    <FormCombobox
+                        label={SUB_DOMAIN_LABEL}
+                        placeholder="Optional, e.g. Enterprise SaaS"
+                        options={subRoleSuggestions}
+                        allowCustom
+                        disabled={industry === ""}
+                        value={subRole}
+                        onChange={setSubRole}
+                    />
+                </div>
 
                 <FormSelect
                     label="Seniority"
