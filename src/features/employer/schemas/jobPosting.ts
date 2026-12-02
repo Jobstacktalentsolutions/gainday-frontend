@@ -39,14 +39,22 @@ export function getTomorrowDateString(): string {
     return `${yyyy}-${mm}-${dd}`;
 }
 
+// Mirrors the backend's IsMeaningfulText rule (common/validation/meaningful-text.decorator.ts): the
+// value is trimmed, and it must be empty or contain a letter or digit, so "." or "..." is rejected.
+const MEANINGFUL_TEXT_PATTERN = /^$|[\p{L}\p{N}]/u;
+const MEANINGFUL_TEXT_MESSAGE = "Use letters or numbers, not just punctuation";
+
+const meaningfulText = (min: number, minMessage: string) =>
+    z.string().trim().min(min, minMessage).regex(MEANINGFUL_TEXT_PATTERN, MEANINGFUL_TEXT_MESSAGE);
+
 export const jobDetailsBaseSchema = z.object({
-    title: z.string().min(3, "Job title is required"),
-    role: z.string().min(1, "Select or enter a role"),
-    seniority: z.string().min(1, "Select a seniority"),
-    skillCategory: z.string().optional(),
+    title: meaningfulText(3, "Job title is required"),
+    role: meaningfulText(1, "Select or enter a role"),
+    seniority: meaningfulText(1, "Select a seniority"),
+    skillCategory: meaningfulText(0, "").optional(),
     company: z.string().min(1),
-    location: z.string().min(1, "Location is required"),
-    employmentType: z.string().min(1, "Select an employment type"),
+    location: meaningfulText(1, "Location is required"),
+    employmentType: meaningfulText(1, "Select an employment type"),
     deadline: z
         .string()
         .optional()
@@ -63,17 +71,14 @@ export const jobDetailsBaseSchema = z.object({
         z.coerce.number().positive("Must be greater than 0").optional()
     ),
     aiUsePolicy: z.string().optional(),
-    companyDescription: z.string().optional(),
-    skills: z.array(z.string()).default([]),
-    description: z
-        .string()
-        .min(JOB_DESCRIPTION_MIN, `Give at least ${JOB_DESCRIPTION_MIN} characters so Gainday has enough to work with`)
+    companyDescription: meaningfulText(0, "").optional(),
+    skills: z.array(z.string().regex(MEANINGFUL_TEXT_PATTERN, MEANINGFUL_TEXT_MESSAGE)).default([]),
+    description: meaningfulText(JOB_DESCRIPTION_MIN, `Give at least ${JOB_DESCRIPTION_MIN} characters so Gainday has enough to work with`)
         .max(JOB_DESCRIPTION_MAX, `Keep the job description under ${JOB_DESCRIPTION_MAX.toLocaleString("en-GB")} characters`),
     // Optional — the specific business problem this hire should help solve; feeds the AI
     // pipeline's "Problem" extraction separately from `description` (see extraction.node.ts on
     // the backend, which never invents a problem if this is left blank).
-    businessProblem: z
-        .string()
+    businessProblem: meaningfulText(0, "")
         .max(BUSINESS_PROBLEM_MAX, `Keep it under ${BUSINESS_PROBLEM_MAX} characters`)
         .optional(),
 })

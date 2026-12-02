@@ -94,3 +94,40 @@ describe("deadline validation", () => {
         expect(result.success).toBe(true);
     });
 });
+
+describe("job details text validation", () => {
+    const validValues = {
+        title: "Frontend Engineer",
+        role: "Engineering",
+        seniority: "Senior",
+        company: "Gainday Inc",
+        location: "London, UK",
+        employmentType: "Full-time",
+        description: "A".repeat(50),
+    };
+
+    it.each([".", "...", "   ", "-/-"])("rejects punctuation-only location %j", (location) => {
+        const result = jobDetailsSchema.safeParse({ ...validValues, location });
+        expect(result.success).toBe(false);
+    });
+
+    it("trims surrounding whitespace from location before saving", () => {
+        const result = jobDetailsSchema.safeParse({ ...validValues, location: "  London  " });
+        expect(result.success && result.data.location).toBe("London");
+    });
+
+    it("rejects a title that is only punctuation even when long enough", () => {
+        const result = jobDetailsSchema.safeParse({ ...validValues, title: "..." });
+        expect(result.success).toBe(false);
+    });
+
+    it("rejects a punctuation-only description even when it meets the length", () => {
+        const result = jobDetailsSchema.safeParse({ ...validValues, description: "!".repeat(60) });
+        expect(result.success).toBe(false);
+    });
+
+    it("allows optional fields to be left empty", () => {
+        const result = jobDetailsSchema.safeParse({ ...validValues, businessProblem: "", skillCategory: "" });
+        expect(result.success).toBe(true);
+    });
+});

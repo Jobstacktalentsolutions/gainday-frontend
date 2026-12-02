@@ -65,7 +65,7 @@ export function JobBoardPage() {
                         className="sm:min-w-60 sm:w-auto sm:flex-1"
                         value={filters.search}
                         onChange={(value) => updateFilter("search", value)}
-                        placeholder="Search by job title, role, or keyword"
+                        placeholder="Search by job title, role, location, or keyword"
                     />
 
                     <div className="-mx-4 flex w-[calc(100%+2rem)] items-center gap-3 overflow-x-auto px-4 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:ml-auto sm:w-auto sm:flex-wrap sm:justify-end sm:overflow-visible sm:px-0 sm:py-0">
